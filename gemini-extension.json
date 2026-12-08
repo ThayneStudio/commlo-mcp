@@ -1,0 +1,10 @@
+{
+  "name": "commlo",
+  "version": "1.0.0",
+  "description": "Door-to-downtown rail commute times for US home addresses (Chicago, NY/NJ, DC).",
+  "mcpServers": {
+    "commlo": {
+      "httpUrl": "https://public.commlo.com/mcp"
+    }
+  }
+}

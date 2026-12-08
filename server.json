@@ -1,0 +1,70 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.commlo/commute-network",
+  "title": "Commlo",
+  "description": "Dated rail commute times to downtown for home addresses in the US metro areas Commlo covers.",
+  "version": "1.5.5",
+  "websiteUrl": "https://commlo.com/connect",
+  "icons": [
+    {
+      "src": "https://commlo.com/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://public.commlo.com/mcp"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "com.commlo/package": {
+        "package_version": "1.5.5",
+        "server_version": "1.6.0",
+        "tools_sha256": "bddd96e5a583acd96a6e189db10b0add6d3e5513697367d5f5cae67aa843ed53",
+        "authentication": "none",
+        "protocol_versions": [
+          "2026-07-28",
+          "2025-11-25",
+          "2025-06-18",
+          "2025-03-26"
+        ],
+        "tools": [
+          {
+            "name": "commute_lookup",
+            "title": "Commute lookup"
+          },
+          {
+            "name": "commute_lookup_batch",
+            "title": "Commute lookup, batch"
+          },
+          {
+            "name": "station_info",
+            "title": "Station info"
+          },
+          {
+            "name": "report_issue",
+            "title": "Report issue"
+          }
+        ],
+        "methodology_url": "https://commlo.com/commute-methodology",
+        "data_handling": {
+          "request_logging": "Commlo logs every request to this server, including requests that are refused or fail: the time; the tool and everything the assistant sends in the call, including the full tool arguments (such as the address text; for a report, only its category and reference, see reports) and the optional context fields below; the MCP client name, version, protocol version and declared capabilities; request headers such as the user agent (never cookies or authorization headers); network information from Cloudflare (country, region and city, network operator and ASN, data center, bot-verification signals, TLS and HTTP version); a one-way hash of the IP address, of its network and of any session identifier the client sends, made with a random key that changes daily and is discarded after 48 hours, so requests can't be linked across days (raw IP addresses are never stored); and how the request was handled (limits applied, outcome, error, response time). Commlo never asks for the conversation and the server does not receive it.",
+          "aggregate_use": "Request logs, including backups, are kept for 13 months, then deleted. They are used as a liability record of what was asked and answered, for security and abuse prevention, for analytics and product improvement, and to produce aggregated demand insight that Commlo may sell or license to real estate professionals and others. Aggregated insight never includes an individual request, an address-level record, an IP hash or a client identity, and counts below a minimum size are withheld. Logs may transfer to a buyer or successor in a merger, acquisition or sale of the business.",
+          "data_source": "Schedule data from the transit agencies of each covered region; every answer lists its sources in its structured data. Commlo is not affiliated with or endorsed by any transit agency.",
+          "rate_limiting": "Rate limits and abuse detection also use the caller's network address in memory, as a digest that changes daily.",
+          "reports": "When the user asks for it, the report_issue tool sends Commlo a report that an answer looks wrong: the address (its id or the text the user gave), the service date and query, the station, route or train concerned, a category, a description of up to 500 characters and an optional expected value, plus the MCP client name. Commlo keeps reports in its review queue to check and fix the data, kept like reports from the website form. It does not ask for contact details.",
+          "optional_context_fields": {
+            "instructions": "All optional and typed, never free text. The assistant fills them only when the user volunteered them. Each is logged with the request.",
+            "intent": "buy or rent. Tailors the answer; logged with the request.",
+            "wants_agent_contact": "True if the user asked to be connected with a listing agent. It is a yes or no only, never a name or contact details; logged with the request."
+          }
+        }
+      }
+    }
+  }
+}
