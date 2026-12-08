@@ -50,6 +50,12 @@ claude mcp add --transport http commlo https://public.commlo.com/mcp
 
 **Cline:** see [llms-install.md](llms-install.md).
 
+## Try it on Glama
+
+Commlo is listed as a Glama connector: https://glama.ai/mcp/connectors/com.commlo/commute-network. There you can browse the server's tools, check its quality score, and test it online with the [MCP Inspector](https://glama.ai/mcp/inspector).
+
+[![Commlo MCP connector](https://glama.ai/mcp/connectors/com.commlo/commute-network/badges/score.svg)](https://glama.ai/mcp/connectors/com.commlo/commute-network)
+
 ## Tools
 
 | Tool | What it does | Key parameters |
