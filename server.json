@@ -2,10 +2,17 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.commlo/commute-network",
   "title": "Commlo",
-  "description": "Dated rail commute times to downtown for home addresses in the US metro areas Commlo covers.",
-  "version": "1.5.5",
+  "description": "Dated rail commute times to downtown for homes in Chicago, NY/NJ and DC; monthly cost for Chicago.",
+  "version": "1.5.6",
   "websiteUrl": "https://commlo.com/connect",
   "icons": [
+    {
+      "src": "https://commlo.com/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
     {
       "src": "https://commlo.com/apple-touch-icon.png",
       "mimeType": "image/png",
@@ -23,8 +30,13 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "com.commlo/package": {
-        "package_version": "1.5.5",
+        "package_version": "1.5.6",
         "server_version": "1.6.0",
+        "coverage": [
+          "Chicago: Metra and the CTA L, with monthly commute cost",
+          "NY/NJ: LIRR, Metro-North, NJ Transit, NYC subway, Staten Island Railway, NYC Ferry, NY Waterway",
+          "DC: Metro (WMATA), MARC, VRE"
+        ],
         "tools_sha256": "bddd96e5a583acd96a6e189db10b0add6d3e5513697367d5f5cae67aa843ed53",
         "authentication": "none",
         "protocol_versions": [
